@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: new-event
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+      - name: frontend
+        image: 366447948433.dkr.ecr.us-west-2.amazonaws.com/new-event:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 80
